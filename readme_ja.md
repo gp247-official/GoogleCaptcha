@@ -77,7 +77,7 @@ php artisan gp247:ext-install --type=plugin --key=GoogleCaptcha
 - プラグインがすでにインストールされている場合、コマンドは実行を拒否します。新しいバージョンに上げるには `php artisan gp247:ext-update --type=plugin --key=GoogleCaptcha` を実行してください。
 - コマンドの末尾に `--json` を付けると、機械で読み取れる形式で結果を受け取れます（スクリプト／CI 用）。
 - インストール後の以下の設定手順はそのまま必要です。CAPTCHA 欄を表示するには、引き続き**ステップ 3**（Site Key と Secret Key の入力）と**ステップ 4**（CAPTCHA の有効化、ページの選択）を行ってください。
-- 詳細：[プラグイン・テンプレートのインストールガイド](https://github.com/gp247net/gp247-docs/blob/main/extension/install-extension.md) · [コマンドリファレンス](https://github.com/gp247net/gp247-docs/blob/main/system/command-line-reference.md)。
+- 詳細：[プラグイン・テンプレートのインストールガイド](https://github.com/gp247net/gp247-docs/blob/main/extension/install-extension.md) · [コマンドリファレンス](https://github.com/gp247net/gp247-docs/blob/main/cli/cli-extensions_ja.md)。
 
 ## ステップ 3 — Site Key と Secret Key を入力する
 
