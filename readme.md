@@ -1,10 +1,10 @@
 > 🌐 **Language:** [🇻🇳 Tiếng Việt](./readme_vi.md) · 🇬🇧 English (current) · [🇯🇵 日本語](./readme_ja.md)
 
-# Google reCAPTCHA Plugin for GP247
+# Google reCAPTCHA Plugin for S-Cart
 
 ## Introduction
 
-This plugin protects your GP247 website from spam (fake registrations, automated form submissions) using the **Google reCAPTCHA v2 — "I'm not a robot"** checkbox (the familiar tick box). This document is written for **shop owners / administrators who are not technical**: after reading it you can register your own Google keys, install the plugin, and enable captcha on pages such as registration, forgot password, and checkout — without needing a developer. The last section is for developers who want to add captcha to a custom form.
+This plugin protects your S-Cart website from spam (fake registrations, automated form submissions) using the **Google reCAPTCHA v2 — "I'm not a robot"** checkbox (the familiar tick box). This document is written for **shop owners / administrators who are not technical**: after reading it you can register your own Google keys, install the plugin, and enable captcha on pages such as registration, forgot password, and checkout — without needing a developer. The last section is for developers who want to add captcha to a custom form.
 
 > ⚠️ **Important:** Since version 2.0 the plugin uses **reCAPTCHA v2 (the "I'm not a robot" checkbox)**, **not** reCAPTCHA v3. When registering your keys at Google you must pick the v2 type (see Step 1); if you pick v3 by mistake, the checkbox will not appear and the form will always report a captcha error.
 
@@ -18,8 +18,8 @@ The captcha box **only appears** when **all** of the conditions below are met. I
 3. Under **Shop Config → Captcha tab**: the status is switched **ON**, the method **Google reCaptcha** is selected, and the target **pages are checked**.
 
 **Group B — The page must have a "slot" for the captcha:**
-4. Only pages that GP247 supports out of the box have a place to show the captcha. There are 4: **Register**, **Forgot password**, **Contact**, **Checkout**. Any page not in this list (or not checked in step 3) will have no captcha.
-5. If you use a **customized template**, that page's form must keep the captcha output line provided by GP247. The default GP247 template already includes it — just keep this in mind when you edit a template yourself (see "For developers").
+4. Only pages that S-Cart supports out of the box have a place to show the captcha. There are 4: **Register**, **Forgot password**, **Contact**, **Checkout**. Any page not in this list (or not checked in step 3) will have no captcha.
+5. If you use a **customized template**, that page's form must keep the captcha output line provided by S-Cart. The default template (GP247Front) already includes it — just keep this in mind when you edit a template yourself (see "For developers").
 
 > 💡 Simple way to think about it: **Group A** is "have you turned it on correctly", **Group B** is "does this page support captcha". Both must be true for the checkbox to appear.
 
@@ -51,9 +51,9 @@ The captcha box **only appears** when **all** of the conditions below are met. I
 
    Keep this page open to copy them shortly, or paste both keys somewhere temporary (Notepad).
 
-## Step 2 — Install and enable the plugin in GP247
+## Step 2 — Install and enable the plugin in S-Cart
 
-1. Log in to the GP247 **Admin Panel**.
+1. Log in to the S-Cart **Admin Panel**.
 2. Go to **Extension → Plugins**.
 3. Find the **GoogleCaptcha** card and click **Install**.
 4. After it installs, click **Enable** on the same card. On success the plugin switches to the enabled state.
@@ -159,7 +159,7 @@ No. v3 and v2 keys are different. You need to register a new **v2 checkbox** key
 Re-check the **Operating conditions**: the most common cause is not having **checked the "Register" page** in Shop Config → Captcha, or not entering the Site Key.
 
 **Q4: The captcha only appears on some pages, not others?**
-That is by design — the captcha only appears on the pages you **checked** in Step 4, and only within the pages GP247 supports (register, forgot password, contact, checkout).
+That is by design — the captcha only appears on the pages you **checked** in Step 4, and only within the pages S-Cart supports (register, forgot password, contact, checkout).
 
 **Q5: Does reCAPTCHA cost money?**
 No. Google reCAPTCHA v2 is free for normal usage.

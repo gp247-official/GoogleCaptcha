@@ -1,10 +1,10 @@
 > 🌐 **Ngôn ngữ:** 🇻🇳 Tiếng Việt (hiện tại) · [🇬🇧 English](./readme.md) · [🇯🇵 日本語](./readme_ja.md)
 
-# Plugin Google reCAPTCHA cho GP247
+# Plugin Google reCAPTCHA cho S-Cart
 
 ## Giới thiệu
 
-Plugin này giúp website GP247 của bạn chặn spam (đăng ký ảo, gửi form tự động) bằng ô xác thực **Google reCAPTCHA v2 — "Tôi không phải là người máy"** (ô tick vuông quen thuộc). Tài liệu dành cho **chủ shop / người quản trị không rành kỹ thuật**: đọc xong bạn tự đăng ký khóa Google, cài và bật captcha cho các trang như đăng ký, quên mật khẩu, thanh toán — mà không cần gọi thợ. Phần cuối có mục dành cho lập trình viên muốn gắn captcha vào form tự làm.
+Plugin này giúp website S-Cart của bạn chặn spam (đăng ký ảo, gửi form tự động) bằng ô xác thực **Google reCAPTCHA v2 — "Tôi không phải là người máy"** (ô tick vuông quen thuộc). Tài liệu dành cho **chủ shop / người quản trị không rành kỹ thuật**: đọc xong bạn tự đăng ký khóa Google, cài và bật captcha cho các trang như đăng ký, quên mật khẩu, thanh toán — mà không cần gọi thợ. Phần cuối có mục dành cho lập trình viên muốn gắn captcha vào form tự làm.
 
 > ⚠️ **Quan trọng:** Từ bản 2.0, plugin dùng **reCAPTCHA v2 (ô tick "Tôi không phải là người máy")**, **không** phải reCAPTCHA v3. Khi đăng ký khóa ở Google bạn phải chọn đúng loại v2 (xem Bước 1), nếu chọn nhầm v3 thì ô tick sẽ không hiện và form luôn báo lỗi captcha.
 
@@ -18,8 +18,8 @@ Plugin này giúp website GP247 của bạn chặn spam (đăng ký ảo, gửi 
 3. Trong **Shop Config → tab Captcha**: đã bật trạng thái **ON**, đã chọn phương thức **Google reCaptcha**, và đã **tích chọn trang** muốn áp dụng.
 
 **Nhóm B — Trang đó phải có "chỗ đặt" captcha:**
-4. Chỉ những trang được GP247 hỗ trợ sẵn mới có chỗ hiện captcha. Hiện có 4 trang: **Đăng ký**, **Quên mật khẩu**, **Liên hệ**, **Thanh toán**. Trang nào không nằm trong danh sách này (hoặc chưa được tích ở bước 3) sẽ không có captcha.
-5. Nếu bạn dùng **giao diện (template) tự chỉnh sửa**, form của trang đó phải giữ đúng dòng hiển thị captcha do GP247 cung cấp. Giao diện mặc định của GP247 đã có sẵn — chỉ cần lưu ý khi bạn tự sửa template (xem mục "Dành cho lập trình viên").
+4. Chỉ những trang được S-Cart hỗ trợ sẵn mới có chỗ hiện captcha. Hiện có 4 trang: **Đăng ký**, **Quên mật khẩu**, **Liên hệ**, **Thanh toán**. Trang nào không nằm trong danh sách này (hoặc chưa được tích ở bước 3) sẽ không có captcha.
+5. Nếu bạn dùng **giao diện (template) tự chỉnh sửa**, form của trang đó phải giữ đúng dòng hiển thị captcha do S-Cart cung cấp. Giao diện mặc định (GP247Front) đã có sẵn — chỉ cần lưu ý khi bạn tự sửa template (xem mục "Dành cho lập trình viên").
 
 > 💡 Cách hiểu đơn giản: **Nhóm A** là "bạn đã bật đúng chưa", **Nhóm B** là "trang đó có hỗ trợ captcha không". Phải đúng cả hai thì ô tick mới hiện.
 
@@ -51,9 +51,9 @@ Plugin này giúp website GP247 của bạn chặn spam (đăng ký ảo, gửi 
 
    Giữ nguyên trang này để lát nữa sao chép, hoặc copy 2 khóa ra một chỗ tạm (Notepad).
 
-## Bước 2 — Cài đặt và bật plugin trong GP247
+## Bước 2 — Cài đặt và bật plugin trong S-Cart
 
-1. Đăng nhập **Admin Panel** của GP247.
+1. Đăng nhập **Admin Panel** của S-Cart.
 2. Vào menu **Extension → Plugins**.
 3. Tìm ô **GoogleCaptcha**, nhấn nút **Install** (Cài đặt).
 4. Sau khi cài xong, ở ngay ô đó nhấn tiếp **Enable** (Bật). Nếu thành công, plugin chuyển sang trạng thái đang bật.
@@ -159,7 +159,7 @@ Không. Khóa v3 và v2 khác nhau. Bạn cần đăng ký lại một cặp kh�
 Kiểm tra lại **Điều kiện hoạt động**: hay gặp nhất là chưa **tích trang "Đăng ký"** trong Shop Config → Captcha, hoặc chưa nhập Site Key.
 
 **Câu 4: Captcha chỉ hiện ở một số trang, các trang khác không có?**
-Đúng như thiết kế — captcha chỉ hiện ở các trang bạn **tích chọn** ở Bước 4, và chỉ trong nhóm trang GP247 hỗ trợ (đăng ký, quên mật khẩu, liên hệ, thanh toán).
+Đúng như thiết kế — captcha chỉ hiện ở các trang bạn **tích chọn** ở Bước 4, và chỉ trong nhóm trang S-Cart hỗ trợ (đăng ký, quên mật khẩu, liên hệ, thanh toán).
 
 **Câu 5: reCAPTCHA có tính phí không?**
 Không. Google reCAPTCHA v2 miễn phí cho nhu cầu thông thường.
