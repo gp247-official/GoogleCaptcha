@@ -77,7 +77,7 @@ php artisan gp247:ext-install --type=plugin --key=GoogleCaptcha
 - The command refuses a plugin that is already installed. To move to a newer version, run `php artisan gp247:ext-update --type=plugin --key=GoogleCaptcha`.
 - Append `--json` to get machine-readable output (for scripts/CI).
 - The post-install configuration steps below still apply: you still need **Step 3** (enter the Site Key & Secret Key) and **Step 4** (enable captcha, choose pages) before the captcha box appears.
-- More: [Installing Plugins & Templates](https://github.com/gp247net/gp247-docs/blob/main/extension/install-extension.md) · [Command reference](https://github.com/gp247net/gp247-docs/blob/main/cli/cli-extensions.md).
+- More: [Installing Plugins & Templates](https://github.com/gp247-official/gp247-docs/blob/main/extension/install-extension.md) · [Command reference](https://github.com/gp247-official/gp247-docs/blob/main/cli/cli-extensions.md).
 
 ## Step 3 — Enter the Site Key & Secret Key
 

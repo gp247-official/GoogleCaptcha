@@ -77,7 +77,7 @@ php artisan gp247:ext-install --type=plugin --key=GoogleCaptcha
 - Nếu plugin đã được cài, lệnh sẽ từ chối. Để lên bản mới, chạy `php artisan gp247:ext-update --type=plugin --key=GoogleCaptcha`.
 - Thêm `--json` vào cuối lệnh để nhận kết quả dạng máy đọc được (dùng cho script/CI).
 - Các bước cấu hình sau khi cài bên dưới vẫn giữ nguyên: bạn vẫn phải làm **Bước 3** (nhập Site Key & Secret Key) và **Bước 4** (bật captcha, chọn trang) thì ô captcha mới hiện.
-- Chi tiết: [Hướng dẫn cài đặt Plugin & Template](https://github.com/gp247net/gp247-docs/blob/main/extension/install-extension_vi.md) · [Tra cứu lệnh](https://github.com/gp247net/gp247-docs/blob/main/cli/cli-extensions_vi.md).
+- Chi tiết: [Hướng dẫn cài đặt Plugin & Template](https://github.com/gp247-official/gp247-docs/blob/main/extension/install-extension_vi.md) · [Tra cứu lệnh](https://github.com/gp247-official/gp247-docs/blob/main/cli/cli-extensions_vi.md).
 
 ## Bước 3 — Nhập Site Key & Secret Key
 
