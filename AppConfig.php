@@ -214,18 +214,35 @@ class AppConfig extends ExtensionConfigDefault
     //Validate captcha call in GP247\Core\Rules\CaptchaRule
     public function validate( string $value)
     {
-        $client = new Client();
-        $response = $client->post(
-            'https://www.google.com/recaptcha/api/siteverify',
-            ['form_params'=>
+        // WHY limits: a slow or blocked connection to Google kept the form, and a PHP worker,
+        // waiting until the server gave up. No answer counts as "not verified": try again.
+        try {
+            $response = $this->httpClient()->post(
+                'https://www.google.com/recaptcha/api/siteverify',
                 [
-                    'secret'   => gp247_config($this->configKey.'_secrect_key'),
-                    'response' => $value
-                 ]
-            ]
-        );
-        $body = json_decode((string)$response->getBody());
-        return $body->success;
+                    'connect_timeout' => 3,
+                    'timeout'         => 5,
+                    'form_params'     => [
+                        'secret'   => gp247_config($this->configKey.'_secrect_key'),
+                        'response' => $value,
+                    ],
+                ]
+            );
+            $body = json_decode((string) $response->getBody());
+        } catch (\Throwable $e) {
+            gp247_report('GoogleCaptcha: no answer from Google: ' . $e->getMessage());
+            return false;
+        }
+
+        return ($body->success ?? false) === true;
+    }
+
+    /**
+     * @return Client The HTTP client; a site or a test may bind its own.
+     */
+    protected function httpClient(): Client
+    {
+        return app()->bound('gp247.google_captcha.client') ? app('gp247.google_captcha.client') : new Client();
     }
 
 }
