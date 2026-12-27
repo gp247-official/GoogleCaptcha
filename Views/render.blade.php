@@ -10,9 +10,23 @@
     v2 checkbox widget: it auto-injects the hidden `g-recaptcha-response` field
     (see AppConfig::getField()) into the enclosing <form>, needing no fixed
     ids, no JS callback and no extra submit button — fully template-agnostic.
+
+    A Livewire screen (the confirm step of the checkout) adds this markup to a page that is
+    already open: the browser does not run <script> tags added that way, so Alpine loads
+    Google's script and draws the box instead.
 --}}
 <div>
-    <div class="g-recaptcha" data-sitekey="{{ gp247_config('GoogleCaptcha_site_key') }}"></div>
+    <div class="g-recaptcha" data-sitekey="{{ gp247_config('GoogleCaptcha_site_key') }}"
+        x-data x-init="if (! $el.dataset.pageLoad) {
+            const draw = () => window.grecaptcha.ready(() => { if (! $el.childElementCount) { window.grecaptcha.render($el, { sitekey: $el.dataset.sitekey }) } });
+            if (window.grecaptcha && window.grecaptcha.render) { draw() } else {
+                const script = document.createElement('script');
+                script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+                script.onload = draw;
+                document.head.appendChild(script);
+            }
+        }"></div>
+    <script>document.currentScript.previousElementSibling.dataset.pageLoad = '1';</script>
     @if ($errors->has('captcha_field'))
         <p class="text-xs text-red-600 mt-1">{{ $errors->first('captcha_field') }}</p>
     @endif

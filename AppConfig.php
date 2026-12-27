@@ -104,6 +104,9 @@ class AppConfig extends ExtensionConfigDefault
         try {
             (new AdminConfig)
             ->where('key', $this->configKey)
+            // WHY both: install() files the two keys under configCode, older versions used the plugin
+            // key. A secret key left behind also made the next install fail on a duplicate row.
+            ->orWhereIn('key', [$this->configKey.'_secrect_key', $this->configKey.'_site_key'])
             ->orWhere('code', $this->configKey.'_config')
             ->delete();
 
